@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# Copy Niri config into place using the standard refresh helper
+omarchy-refresh-config niri/config.kdl
+

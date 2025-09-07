@@ -1,0 +1,81 @@
+// Niri configuration for Omarchy (Niri variant)
+// See https://github.com/YaLTeR/niri/wiki for full reference
+
+// Input configuration
+input {
+  keyboard {
+    xkb {
+      // inherit system defaults; user can customize later
+    }
+  }
+}
+
+// Spawn essential services and apps on startup
+spawn-at-startup "waybar"
+spawn-at-startup "mako"
+// Set a wallpaper; users may change path afterwards
+spawn-at-startup "swaybg" "-i" "~/Pictures/Wallpapers/omarchy.jpg" "-m" "fill"
+// Idle + lock: dim and lock after inactivity
+spawn-at-startup "bash" "-lc" "swayidle -w timeout 600 'swaylock -f' timeout 900 'systemctl suspend' resume 'swaylock -u'"
+
+// General key bindings
+binds {
+  // Launchers
+  Mod+Return { spawn "alacritty"; }
+  Mod+Space  hotkey-overlay-title="Application Launcher" { spawn "walker" "--dmenu"; }
+  Mod+Alt+Space hotkey-overlay-title="Omarchy Menu" { spawn "omarchy-menu"; }
+
+  // Window management
+  Mod+W { close-window; }
+  Mod+Q { close-window; }
+  F11   { fullscreen-window; }
+
+  // Focus movement between windows/columns
+  Mod+H { focus-window-left; }
+  Mod+J { focus-window-down; }
+  Mod+K { focus-window-up; }
+  Mod+L { focus-window-right; }
+
+  // Move focused window/column
+  Mod+Shift+H { move-window-left; }
+  Mod+Shift+J { move-window-down; }
+  Mod+Shift+K { move-window-up; }
+  Mod+Shift+L { move-window-right; }
+
+  // Workspaces
+  Mod+1 { focus-workspace 1; }
+  Mod+2 { focus-workspace 2; }
+  Mod+3 { focus-workspace 3; }
+  Mod+4 { focus-workspace 4; }
+  Mod+5 { focus-workspace 5; }
+  Mod+6 { focus-workspace 6; }
+  Mod+7 { focus-workspace 7; }
+  Mod+8 { focus-workspace 8; }
+  Mod+9 { focus-workspace 9; }
+
+  Mod+Ctrl+1 { move-column-to-workspace 1; }
+  Mod+Ctrl+2 { move-column-to-workspace 2; }
+  Mod+Ctrl+3 { move-column-to-workspace 3; }
+  Mod+Ctrl+4 { move-column-to-workspace 4; }
+  Mod+Ctrl+5 { move-column-to-workspace 5; }
+  Mod+Ctrl+6 { move-column-to-workspace 6; }
+  Mod+Ctrl+7 { move-column-to-workspace 7; }
+  Mod+Ctrl+8 { move-column-to-workspace 8; }
+  Mod+Ctrl+9 { move-column-to-workspace 9; }
+
+  // Cycle workspaces
+  Mod+Tab        { focus-workspace-down; }
+  Mod+Shift+Tab  { focus-workspace-up; }
+
+  // Media keys
+  F1  allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+  F2  allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.05-"; }
+  F3  allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.05+"; }
+  F4  allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+  F5  allow-when-locked=true { spawn "brightnessctl" "set" "5%-"; }
+  F6  allow-when-locked=true { spawn "brightnessctl" "set" "5%+"; }
+  F7  allow-when-locked=true { spawn "playerctl" "previous"; }
+  F8  allow-when-locked=true { spawn "playerctl" "play-pause"; }
+  F9  allow-when-locked=true { spawn "playerctl" "next"; }
+}
+

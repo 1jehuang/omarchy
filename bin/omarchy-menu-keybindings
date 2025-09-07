@@ -11,30 +11,48 @@
 # - Map numeric modifier key mask to a textual rendition
 # - Output comma-separated values that the parser can understand
 dynamic_bindings() {
-  hyprctl -j binds | \
-    jq -r '.[] | {modmask, key, keycode, description, dispatcher, arg} | "\(.modmask),\(.key)@\(.keycode),\(.description),\(.dispatcher),\(.arg)"' | \
-    sed -r \
-        -e 's/null//' \
-        -e 's,~/.local/share/omarchy/bin/,,' \
-        -e 's,uwsm app -- ,,' \
-        -e 's/@0//' \
-        -e 's/,@/,code:/' \
-        -e 's/^0,/,/' \
-        -e 's/^1,/SHIFT,/' \
-        -e 's/^4,/CTRL,/' \
-        -e 's/^5,/SHIFT CTRL,/' \
-        -e 's/^8,/ALT,/' \
-        -e 's/^9,/SHIFT ALT,/' \
-        -e 's/^12,/CTRL ALT,/' \
-        -e 's/^13,/SHIFT CTRL ALT,/' \
-        -e 's/^64,/SUPER,/' \
-        -e 's/^65,/SUPER SHIFT,/' \
-        -e 's/^68,/SUPER CTRL,/' \
-        -e 's/^69,/SUPER SHIFT CTRL,/' \
-        -e 's/^72,/SUPER ALT,/' \
-        -e 's/^73,/SUPER SHIFT ALT,/' \
-        -e 's/^76,/SUPER CTRL ALT,/' \
-        -e 's/^77,/SUPER SHIFT CTRL ALT,/'
+  # If Hyprland is available, use its dynamic binds; otherwise show Niri defaults
+  if command -v hyprctl >/dev/null 2>&1; then
+    hyprctl -j binds | \
+      jq -r '.[] | {modmask, key, keycode, description, dispatcher, arg} | "\(.modmask),\(.key)@\(.keycode),\(.description),\(.dispatcher),\(.arg)"' | \
+      sed -r \
+          -e 's/null//' \
+          -e 's,~/.local/share/omarchy/bin/,,' \
+          -e 's,uwsm app -- ,,' \
+          -e 's/@0//' \
+          -e 's/,@/,code:/' \
+          -e 's/^0,/,/' \
+          -e 's/^1,/SHIFT,/' \
+          -e 's/^4,/CTRL,/' \
+          -e 's/^5,/SHIFT CTRL,/' \
+          -e 's/^8,/ALT,/' \
+          -e 's/^9,/SHIFT ALT,/' \
+          -e 's/^12,/CTRL ALT,/' \
+          -e 's/^13,/SHIFT CTRL ALT,/' \
+          -e 's/^64,/SUPER,/' \
+          -e 's/^65,/SUPER SHIFT,/' \
+          -e 's/^68,/SUPER CTRL,/' \
+          -e 's/^69,/SUPER SHIFT CTRL,/' \
+          -e 's/^72,/SUPER ALT,/' \
+          -e 's/^73,/SUPER SHIFT ALT,/' \
+          -e 's/^76,/SUPER CTRL ALT,/' \
+          -e 's/^77,/SUPER SHIFT CTRL ALT,/'
+  else
+    cat <<'NIRIBINDS'
+SUPER + Return                        → alacritty
+SUPER + Space                          → walker --dmenu
+SUPER + ALT + Space                    → omarchy-menu
+SUPER + W                              → close-window
+SUPER + H/J/K/L                        → focus window left/down/up/right
+SUPER + SHIFT + H/J/K/L                → move window left/down/up/right
+SUPER + 1..9                           → focus workspace 1..9
+SUPER + CTRL + 1..9                    → move column to workspace 1..9
+SUPER + Tab / SUPER + SHIFT + Tab      → next/previous workspace
+F1/F2/F3/F4                            → mute/vol-/vol+/mic mute
+F5/F6                                  → brightness -/+
+F7/F8/F9/F10                           → media prev/play-pause/next/stop
+NIRIBINDS
+  fi
 }
 
 # Parse and format keybindings

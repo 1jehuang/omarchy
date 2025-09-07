@@ -39,13 +39,8 @@ sudo pacman -S --noconfirm --needed \
   gum \
   gvfs-mtp \
   gvfs-smb \
-  hypridle \
-  hyprland \
-  hyprland-qtutils \
-  hyprlock \
-  hyprpicker \
-  hyprshot \
-  hyprsunset \
+  niri \
+  wlsunset \
   imagemagick \
   impala \
   imv \
@@ -97,6 +92,8 @@ sudo pacman -S --noconfirm --needed \
   starship \
   sushi \
   swaybg \
+  swayidle \
+  swaylock \
   swayosd \
   system-config-printer \
   tldr \
@@ -121,7 +118,7 @@ sudo pacman -S --noconfirm --needed \
   wl-screenrec \
   woff2-font-awesome \
   xdg-desktop-portal-gtk \
-  xdg-desktop-portal-hyprland \
+  xdg-desktop-portal-wlr \
   xmlstarlet \
   xournalpp \
   yaru-icon-theme \

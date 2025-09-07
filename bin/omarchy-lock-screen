@@ -1,7 +1,9 @@
 #!/bin/bash
 
-# Lock the screen
-pidof hyprlock || hyprlock &
+# Lock the screen (Wayland)
+if ! pgrep -x swaylock >/dev/null; then
+  swaylock -f &
+fi
 
 # Ensure 1password is locked
 if pgrep -x "1password" >/dev/null; then

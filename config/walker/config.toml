@@ -16,9 +16,7 @@ cycle = true
 [search]
 placeholder = " Search..."
 
-[builtins.hyprland_keybinds]
-path = "~/.config/hypr/hyprland.conf"
-hidden = true
+
 
 [builtins.applications]
 launch_prefix = "uwsm app -- "

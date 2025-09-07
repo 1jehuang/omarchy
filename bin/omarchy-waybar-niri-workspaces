@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Waybar custom module for Niri workspaces.
+# Outputs JSON: {"text": "…", "class": "…", "tooltip": "…"}
+
+json() {
+  jq -cn --arg text "$1" --arg class "$2" --arg tip "$3" '{text:$text, class:$class, tooltip:$tip}'
+}
+
+# Try to query niri for workspaces and focused workspace.
+if ! command -v niri >/dev/null 2>&1; then
+  json "—" "niri-ws-error" "niri not found"
+  exit 0
+fi
+
+workspaces_json=""
+focused_json=""
+
+if workspaces_json=$(niri msg -j workspaces 2>/dev/null); then :; else
+  json "—" "niri-ws-error" "no workspace data"
+  exit 0
+fi
+
+focused_idx=""
+if focused_json=$(niri msg -j focused-workspace 2>/dev/null); then
+  focused_idx=$(echo "$focused_json" | jq -r '(.index // .id // .number // 1)')
+fi
+
+count=$(echo "$workspaces_json" | jq 'length' 2>/dev/null || echo 0)
+if [[ -z "$focused_idx" || "$focused_idx" == "null" ]]; then
+  focused_idx=1
+fi
+
+# Build a simple indicator: 1 2 [3] 4 5
+max=$count
+if (( max < 5 )); then max=5; fi
+out=""
+for ((i=1; i<=max; i++)); do
+  if (( i == focused_idx )); then
+    out+="[${i}] "
+  else
+    out+="${i} "
+  fi
+done
+out=${out%% } # trim trailing space
+
+json "$out" "niri-ws" "Focused workspace: $focused_idx"
+

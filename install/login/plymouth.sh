@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Hyprland launched via UWSM and login directly as user, rely on disk encryption + hyprlock for security
+# Niri launched via UWSM and login directly as user, rely on disk encryption + swaylock for security
 
 # ==============================================================================
 # PLYMOUTH SETUP
@@ -107,7 +107,7 @@ PartOf=graphical.target
 
 [Service]
 Type=simple
-ExecStart=/usr/local/bin/seamless-login uwsm start -- hyprland.desktop
+ExecStart=/usr/local/bin/seamless-login uwsm start -- niri.desktop
 Restart=always
 RestartSec=2
 StartLimitIntervalSec=30

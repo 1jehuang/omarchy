@@ -1,30 +1,16 @@
 #!/bin/bash
 
-# Default temperature values
-ON_TEMP=4000
-OFF_TEMP=6000
+#!/bin/bash
 
-# Ensure hyprsunset is running
-if ! pgrep -x hyprsunset; then
-  setsid uwsm app -- hyprsunset &
-  sleep 1 # Give it time to register
-fi
+# Toggle night light using wlsunset under Wayland (Niri)
+# If running, stop it; otherwise start with default temps.
 
-# Query the current temperature
-CURRENT_TEMP=$(hyprctl hyprsunset temperature 2>/dev/null | grep -oE '[0-9]+')
-
-restart_nightlighted_waybar() {
-  if grep -q "custom/nightlight" ~/.config/waybar/config.jsonc; then
-    omarchy-restart-waybar # restart waybar in case user has waybar module for hyprsunset
-  fi
-}
-
-if [[ "$CURRENT_TEMP" == "$OFF_TEMP" ]]; then
-  hyprctl hyprsunset temperature $ON_TEMP
-  notify-send "  Nightlight screen temperature"
-  restart_nightlighted_waybar
+if pgrep -x wlsunset >/dev/null; then
+  pkill -x wlsunset
+  notify-send "  Daylight color temperature"
 else
-  hyprctl hyprsunset temperature $OFF_TEMP
-  notify-send "   Daylight screen temperature"
-  restart_nightlighted_waybar
+  # Start with common temperature targets
+  # Daytime 6500K, Night 4000K; adapt as desired
+  setsid wlsunset -t 6500 -T 4000 >/dev/null 2>&1 &
+  notify-send "  Night light enabled"
 fi
